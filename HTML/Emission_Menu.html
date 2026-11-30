@@ -54,24 +54,52 @@
             <!-- this is the container for the menu form -->
             <div class="activityContainer">
                 <h2>Emission Menu</h2>
-                <table class="emissionTable">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Emission Name</th>
-                            <th>Emission Category</th>
-                            <th>Emission Amount</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="emissionTableBody"></tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="3"><b>Total Emission Amount</b></td>
-                            <td id="emissionTotal">0</td>
-                        </tr>
-                    </tfoot>
-                </table>
+                <div class="filterRow">
+                    <div class="filterGroup">
+                        <label for="categoryFilter">Emission Category</label>
+                        <select id="categoryFilter" class="emission_category">
+                            <option value="All">All</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Home Energy">Home Energy</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Waste">Waste</option>
+                            <option value="YearlyEmissionEstimate">Yearly Emission Estimates</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="filterGroup">
+                        <label for="dateFilter">Date</label>
+                        <select id="dateFilter" class="emission_category">
+                            <option value="all">All time</option>
+                            <option value="0">Today</option>
+                            <option value="7">Past week</option>
+                            <option value="30">Past month</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tableScroll">
+                    <table class="emissionTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Emission Name</th>
+                                <th>Emission Category</th>
+                                <th>Emission Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emissionTableBody"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"><b>Total Emission Amount</b></td>
+                                <td id="emissionTotal">0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
                 <div id="activityMessage"></div>
                 <a href="Emission_Activity.html" class="activityButton activityRecordsButton">Emission activity</a>
             </div>     

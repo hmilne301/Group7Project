@@ -727,6 +727,39 @@ textarea {
     transform: translateY(0);
 }
 
+/* puts the two filters in emission menu side by side */
+.filterRow {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* smaller version of the category dropdown, used for the two filters to filter emissions */
+#categoryFilter,
+#dateFilter {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* makes the table scroll when it gets too long */
+.tableScroll {
+    max-height: 800px;
+    overflow-y: auto;
+    margin-top: 30px;
+}
+
+/* the margin moves to the wrapper so the table sits flush inside it */
+.tableScroll .emissionTable {
+    margin-top: 0;
+}
+
+/* keeps the green header visible while scrolling */
+.tableScroll .emissionTable th {
+    position: sticky;
+    top: 0;
+}
+
 /* Media Queries */
 /* Mobile/Smart Phones */
 @media screen and (max-width:426px){

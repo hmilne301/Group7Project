@@ -1,6 +1,38 @@
 let emissions = [];        // the list of emission amounts
 let editingIndex = null;   // set intial editing index to null so it can be switched on and off when a user clicks edit button
 
+// sets the first selected category to "All" so that all emissions are shown when the page loads
+let selectedCategory = "All";
+
+// event listener for the category filter dropdown menu
+document.getElementById("categoryFilter").addEventListener("change", (e) => {
+    selectedCategory = e.target.value;
+    editingIndex = null;
+    renderTable();
+});
+
+// sets the first selected date to "all" so that all emissions are shown when the page loads
+let selectedDate = "all";
+
+// event listener for the date filter dropdown menu
+document.getElementById("dateFilter").addEventListener("change", (e) => {
+    selectedDate = e.target.value;
+    editingIndex = null;
+    renderTable();
+});
+
+// returns true if an entry passes both the category and the date filter otherwise returns false
+function matchesFilters(entry) {
+    if (selectedCategory !== "All" && entry.category !== selectedCategory) return false;
+
+    if (selectedDate !== "all") {
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - Number(selectedDate));   // 0 = today, 7 = week, 30 = month
+        if (entry.date < cutoff.toLocaleDateString("en-CA")) return false;
+    }
+    return true;
+}
+
 // for the error message if no connection to database
 const message = document.getElementById("activityMessage");
 
@@ -31,7 +63,7 @@ function startEdit(index) {
     editingIndex = index;
     renderTable();
 }
-
+ 
 // function to save the edited emission amount
 async function saveEdit(index) {
     const newAmount = parseFloat(document.getElementById("editInput").value);
@@ -92,6 +124,9 @@ function renderTable() {
 
     // loops through each emissions entry from the sample array and adds them to the table 
     emissions.forEach((entry, i) => {
+    
+        if (!matchesFilters(entry)) return; 
+
         const row = body.insertRow();
         row.insertCell().textContent = i + 1;
         row.insertCell().textContent = entry.name;
@@ -115,7 +150,9 @@ function renderTable() {
         }
     });
 
-    const total = emissions.reduce((sum, entry) => sum + entry.amount, 0);
+    const total = emissions
+        .filter(matchesFilters)
+        .reduce((sum, e) => sum + e.amount, 0);
     document.getElementById("emissionTotal").textContent = total;
 }
 
@@ -149,7 +186,8 @@ async function loadEmissions() {
         id: row.activity_id,
         name: row.activity_name,
         category: row.category ? row.category.category_name : "Other",
-        amount: row.co2_kg_emitted
+        amount: row.co2_kg_emitted,
+        date: row.activity_date  
     }));
     // create table when the page loads
     renderTable();
