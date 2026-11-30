@@ -816,6 +816,17 @@ textarea {
     .goal-row {
         grid-template-columns: 1fr;
     }
+    
+        /* stacks the filters */
+    .filterRow {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #categoryFilter,
+    #dateFilter {
+        width: 100%;
+    }
 }
 
 /* resize table on smaller screens */
